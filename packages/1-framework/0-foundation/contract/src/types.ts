@@ -101,7 +101,7 @@ export type JsonValue =
 
 export type ColumnDefaultLiteralValue = JsonValue;
 
-export type ColumnDefaultLiteralInputValue = ColumnDefaultLiteralValue | Date;
+export type ColumnDefaultLiteralInputValue = ColumnDefaultLiteralValue | Date | bigint;
 
 /**
  * Runtime predicate for `ColumnDefaultLiteralInputValue`. Authoring layers

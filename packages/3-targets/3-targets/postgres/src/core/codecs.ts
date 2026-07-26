@@ -453,20 +453,23 @@ pgInt2Column satisfies ColumnHelperForStrict<PgInt2Descriptor>;
 export class PgInt8Codec extends CodecImpl<
   typeof PG_INT8_CODEC_ID,
   readonly ['equality', 'order', 'numeric'],
-  number,
-  number
+  string | number | bigint,
+  bigint
 > {
-  async encode(value: number, _ctx: CodecCallContext): Promise<number> {
+  async encode(value: bigint, _ctx: CodecCallContext): Promise<bigint> {
     return value;
   }
-  async decode(wire: number, _ctx: CodecCallContext): Promise<number> {
-    return wire;
+  
+  async decode(wire: string | number | bigint, _ctx: CodecCallContext): Promise<bigint> {
+    return BigInt(wire);
   }
-  encodeJson(value: number): JsonValue {
-    return value;
+  
+  encodeJson(value: bigint): JsonValue {
+    return value.toString();
   }
-  decodeJson(json: JsonValue): number {
-    return json as number;
+  
+  decodeJson(json: JsonValue): bigint {
+    return BigInt(json as string);
   }
 }
 

@@ -98,7 +98,7 @@ describe('ports/prisma/functional/multiple-types', () => {
         await db.public.TestModel.create({
           string: 'str',
           int: 42,
-          bInt: 12345,
+          bInt: 12345n,
           float: 0.125,
           bytes: Uint8Array.from([1, 2, 3]),
           bool: true,

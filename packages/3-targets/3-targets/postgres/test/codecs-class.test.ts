@@ -94,8 +94,8 @@ describe('codecs-class', () => {
       expect(codec.id).toBe(PG_INT8_CODEC_ID);
     });
     it('encodes and decodes number values verbatim', async () => {
-      expect(await codec.encode(9_999_999_999, callCtx)).toBe(9_999_999_999);
-      expect(await codec.decode(9_999_999_999, callCtx)).toBe(9_999_999_999);
+      expect(await codec.encode(9_999_999_999n, callCtx)).toBe(9_999_999_999n);
+      expect(await codec.decode(9_999_999_999n, callCtx)).toBe(9_999_999_999n);
     });
   });
 
